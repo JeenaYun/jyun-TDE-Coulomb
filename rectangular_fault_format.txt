@@ -1,0 +1,29 @@
+Note: The model geometry of each patch is defined as follows:
+
+               N
+              /
+             /| strike
+     Ref:-> @------------------------E
+            |\        p .            \ W
+            :-\      i .              \ i
+            |  \    l .                \ d
+            :90 \  S .                  \ t
+            |-dip\  .                    \ h
+            :     \. | rake               \ 
+           -Z      -------------------------
+                          L e n g t h
+slip_model is a matrix that defines the model parameters:
+
+Fault segment index
+Fault patch index
+Number of patches in this layer
+X(Ref) of each rectangular patch (East is positive)
+Y(Ref) of each rectangular patch (North is positive)
+Z(Ref) of each rectangular patch (Up is positive)
+Along-strike length of each patch
+Down-dip length of each patch
+Strike angle of each patch
+Dip angle of each patch
+Topography on the top surface of each patch
+Strike-slip of each patch (default is cm)
+Dip-slip of each patch (default is cm)
