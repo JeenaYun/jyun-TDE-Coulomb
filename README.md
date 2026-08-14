@@ -213,9 +213,11 @@ that point along strike and then down dip. East, North, and Up are positive.
 Column 11 is retained as metadata and is not added to the Up coordinate in
 column 6. Columns 12–13 define the expected receiver slip direction:
 
+
 ```math
-\mathrm{rake}=\operatorname{atan2}(DS,SS).
+rake=atan2(DS,SS)
 ```
+
 
 Their magnitude does not affect the calculated stress. When both values are
 zero, `receiver.fallbackRakeDegrees` is used. A configured
