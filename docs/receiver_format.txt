@@ -1,0 +1,23 @@
+Rectangular receiver model: 13 numeric columns
+
+1. Fault segment index
+2. Fault patch index
+3. Number of patches in this layer
+4. X/East coordinate of the reference (upper-left) corner
+5. Y/North coordinate of the reference (upper-left) corner
+6. Z/Up coordinate of the reference (upper-left) corner
+7. Along-strike patch length
+8. Down-dip patch width
+9. Strike in degrees clockwise from North
+10. Dip in degrees down to the right of strike
+11. Topography at the patch top (retained as metadata; not added to Z)
+12. Strike-slip component used to define receiver rake
+13. Dip-slip component used to define receiver rake
+
+The reference corner is extended first along strike and then down dip.
+East, North, and Up are positive. The geometry and slip unit labels are set
+in the configuration. Receiver slip magnitude is not used: columns 12-13
+only define rake = atan2(dip-slip, strike-slip). If both are zero, the
+configured fallback rake is used. A configured rakeDegrees overrides both.
+
+Blank lines and lines beginning with # or % are allowed.
