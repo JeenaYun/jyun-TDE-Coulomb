@@ -35,6 +35,22 @@ mustBeInteger(cfg.receiver.samplesDownDip);
 mustBeNonnegative(cfg.plot.faceAlpha);
 mustBeLessThanOrEqual(cfg.plot.faceAlpha, 1);
 
+% Validate logging configuration
+if ~isfield(cfg, 'logging')
+    cfg.logging.enabled = true;
+    cfg.logging.intervalSecond = 60;
+end
+
+if ~isfield(cfg.logging, 'enabled')
+    cfg.logging.enabled = true;
+end
+
+if ~isfield(cfg.logging, 'intervalSecond')
+    cfg.logging.intervalSecond = 60;
+end
+validateattributes(cfg.logging.enabled, {'logical'}, {'scalar'});
+validateattributes(cfg.logging.intervalSecond, {'numeric'}, {'scalar', 'real', 'finite', 'positive'});
+
 % Validate unit labels early.
 tdecoulomb.unit_factor(cfg.units.sourceLength, "length");
 tdecoulomb.unit_factor(cfg.units.receiverLength, "length");

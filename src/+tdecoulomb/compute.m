@@ -11,7 +11,13 @@ points = geometry.samplePoints;
 nSample = size(points, 1);
 stressAtSamplesPa = zeros(nSample, 6);
 
-for k = 1:numel(source.id)
+nSource = numel(source.id);
+calculationTimer = tic;
+loggingTimer = tic;
+
+fprintf('(in total %d source triangles)\n', nSource);
+
+for k = 1:nSource
     P1 = source.P1(k, :) .* sourceScale;
     P2 = source.P2(k, :) .* sourceScale;
     P3 = source.P3(k, :) .* sourceScale;
@@ -31,6 +37,21 @@ for k = 1:numel(source.id)
         source.dipSlip(k) .* slipScale, ...
         source.tensileSlip(k) .* slipScale, ...
         cfg.physics.shearModulusPa, cfg.physics.lambdaPa);
+
+    if cfg.logging.enabled && (toc(loggingTimer) >= cfg.logging.intervalSecond || k == 1 || k == nSource)
+        elapsedSeconds = toc(calculationTimer);
+        sourcesPerSecond = k / elapsedSeconds;
+        remainingSeconds = (nSource - k) / sourcesPerSecond;
+
+        % fprintf('[%s] Processed source %d/%d, ID %g, %.2f%%, elapsed %.2f h, estimated remaining %.2f h\n', datestr(now, 'yyyy-mm-dd HH:MM:SS'), k, nSource, source.id(k), 100 * k / nSource, elapsedSeconds / 3600, remainingSeconds / 3600);
+        timeUnits = {'s', 'm', 'h'};
+        timeDivisors = [1, 60, 3600];
+        elapsedUnit = 1 + (elapsedSeconds >= 60) + (elapsedSeconds >= 3600);
+        remainingUnit = 1 + (remainingSeconds >= 60) + (remainingSeconds >= 3600);
+        fprintf('[%s] Processed source %d/%d, ID %g, %.2f%%, elapsed %.2f %s, estimated remaining %.2f %s\n', datestr(now, 'yyyy-mm-dd HH:MM:SS'), k, nSource, source.id(k), 100 * k / nSource, elapsedSeconds / timeDivisors(elapsedUnit), timeUnits{elapsedUnit}, remainingSeconds / timeDivisors(remainingUnit), timeUnits{remainingUnit});
+
+        loggingTimer = tic;
+    end
 end
 
 nPatch = numel(receiver.patchId);

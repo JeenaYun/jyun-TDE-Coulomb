@@ -36,6 +36,9 @@ cfg.plot.symmetricColorLimits = true;
 cfg.plot.colorLimits = [];
 cfg.plot.faceAlpha = 1;
 
+cfg.logging.enabled = true;
+cfg.logging.intervalSecond = 60;
+
 cfg.output.directory = fullfile(rootDir, "results");
 cfg.output.baseName = "coulomb_stress";
 cfg.output.saveMat = true;
